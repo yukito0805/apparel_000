@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clothing Size Measure Sample</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Photo Measurement Sample</p>
+      <h1>洋服サイズ測定サンプル</h1>
+      <p class="lead">服を平置きで撮影し、基準物と測定したい2点をクリックして、おおよその長さをcmで出します。</p>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <section class="panel controls-panel" aria-label="測定コントロール">
+      <h2>1. 写真を読み込む</h2>
+      <label class="upload-box" for="imageInput">
+        <span>写真を選択</span>
+        <small>JPG、PNGなど</small>
+      </label>
+      <input id="imageInput" class="hidden-input" type="file" accept="image/*" />
+
+      <div class="divider"></div>
+
+      <h2>2. 基準サイズを選ぶ</h2>
+      <label class="field-label" for="referencePreset">基準物</label>
+      <select id="referencePreset">
+        <option value="29.7">A4用紙 長辺 29.7cm</option>
+        <option value="21">A4用紙 短辺 21cm</option>
+        <option value="8.56">クレジットカード 横 8.56cm</option>
+        <option value="5.398">クレジットカード 縦 5.398cm</option>
+        <option value="custom">カスタム</option>
+      </select>
+
+      <label class="field-label" for="customReference">カスタム基準 cm</label>
+      <input id="customReference" type="number" min="0.1" step="0.1" placeholder="例 10" disabled />
+
+      <button id="setReferenceBtn" class="primary-btn">基準の2点をクリックする</button>
+      <p class="hint">例 A4用紙の端から端をクリックします。</p>
+
+      <div class="divider"></div>
+
+      <h2>3. 洋服を測る</h2>
+      <label class="field-label" for="measureName">測定名</label>
+      <select id="measureName">
+        <option value="着丈">着丈</option>
+        <option value="身幅">身幅</option>
+        <option value="肩幅">肩幅</option>
+        <option value="袖丈">袖丈</option>
+        <option value="裾幅">裾幅</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <input id="customMeasureName" type="text" placeholder="その他の名前" class="hidden" />
+
+      <button id="measureBtn" class="secondary-btn">測定の2点をクリックする</button>
+      <button id="undoBtn" class="ghost-btn">最後の操作を戻す</button>
+      <button id="clearBtn" class="ghost-btn danger">全てリセット</button>
+
+      <p id="statusText" class="status">写真を読み込んでください。</p>
+    </section>
+
+    <section class="panel canvas-panel" aria-label="画像測定エリア">
+      <div class="canvas-toolbar">
+        <div>
+          <h2>測定エリア</h2>
+          <p>基準物と測定箇所をクリックしてください。</p>
+        </div>
+        <span id="scaleBadge" class="badge">基準未設定</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="measureCanvas"></canvas>
+        <div id="emptyState" class="empty-state">ここに写真が表示されます</div>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-label="測定結果">
+      <div class="results-head">
+        <h2>測定結果</h2>
+        <button id="downloadCsvBtn" class="ghost-btn">CSV保存</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>長さ</th>
+            <th>px</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr class="empty-row">
+            <td colspan="3">まだ測定結果がありません。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">写真の角度、レンズ歪み、服のシワで誤差が出ます。真上から撮るほど精度が上がります。</p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
